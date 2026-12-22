@@ -31,8 +31,8 @@ I use a heavily AI-assisted scientific and engineering workflow to turn constrai
 | Result | Measurement |
 |:--|:--|
 | **8.76M** | Parameters |
-| **12.58 ms** | Median TensorRT inference¹ |
-| **77.8% less** | Activation memory with selective checkpointing² |
+| **12.58&nbsp;ms** | Median TensorRT inference¹ |
+| **77.8%&nbsp;less** | Activation memory with selective checkpointing² |
 | **915 / 0** | Audited CUDA kernel entries / register spills¹ |
 
 ¹ Fixed 576² → 1152², RTX 5090, Windows, TensorRT 10.15, FP32 I/O and CUDA Graph replay; 48 fused blocks. The spill audit covers the five-SM plugin library. [Deployment details](https://github.com/Rift73/FlashRelay#tensorrt-deployment)
