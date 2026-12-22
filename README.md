@@ -8,7 +8,7 @@ I study image and video restoration, neural architectures and the systems needed
 
 ## FlashRelay
 
-[FlashRelay](https://github.com/Rift73/FlashRelay) is an experimental 2× image super-resolution architecture connecting representation design to deployment. Dual-origin half-resolution grids feed bifocal 8×8 and 32×32 attention; deeper blocks use tile-coarsened sparse routing, while regional atoms and a Haar exit support synthesis. The [technical report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf) describes the architecture; the [research report](https://github.com/Rift73/FlashRelay/blob/main/research.pdf) documents controlled experiments and latency-aware model selection.
+[FlashRelay](https://github.com/Rift73/FlashRelay) is an experimental 2× image super-resolution architecture connecting representation design to deployment. Dual-origin half-resolution grids feed bifocal 8×8 and 32×32 attention; deeper blocks use IET-inspired tile-coarsened sparse routing. An ATD-inspired regional dictionary, multi-tap synthesis and a Haar exit complete the model. The [technical report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf) describes the architecture; the [research report](https://github.com/Rift73/FlashRelay/blob/main/research.pdf) documents controlled experiments and latency-aware model selection.
 
 **Memory.** Selective checkpointing reduced reported activation memory from **13.89 to 3.09 GiB**, with roughly 13–15% compute overhead, for batch 16, 128×128 LR to 256×256 output, BF16 on an RTX 5090. This is activation memory, not total device memory. [Training kernels and checkpointing](https://github.com/Rift73/FlashRelay#cuda-training-kernels--selective-checkpointing)
 
