@@ -21,7 +21,11 @@ Independent ML researcher · Malaysia. I study image and video restoration, from
 
 ![Dual-origin packing: two half-resolution token grids offset by one input pixel, with primary and auxiliary paths](assets/packing.svg)
 
+PU2 packs 2×2 pixels per token. The auxiliary grid starts one input pixel down and right; selected groups exchange state.
+
 <img src="assets/bifocal.svg" width="980" alt="Bifocal attention: local 8×8 and context 32×32 windows over packed tokens, with Fourier position bias">
+
+Bifocal heads use 8×8 local and 32×32 context windows over PU2 tokens; factorized Fourier position bias enters queries and keys.
 
 Beyond these two mechanisms, nine deeper Flash-IET blocks route spatial context between tiles, and a Flash-ATD block uses a regional dictionary. The design builds on IET and ATD ideas; see the [architecture report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf) for the full graph and qualifications.
 
