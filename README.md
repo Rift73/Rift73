@@ -6,8 +6,6 @@
 
 I study image and video super-resolution: how to reconstruct fine detail faithfully, including in manga and animation, while making the most of a single consumer GPU. My work connects neural architecture research and optimisation with hardware-aware design, GPU kernel engineering and inference optimisation.
 
-I use a heavily AI-assisted scientific and engineering workflow to turn constrained compute into stronger research outcomes—from model experiments to practical deployment.
-
 ## Research portfolio
 
 **[FlashRelay](https://github.com/Rift73/FlashRelay)** · Flagship 2× image super-resolution architecture combining dual-origin tokens and bifocal attention with tile-routed context, a regional dictionary and a GPU deployment path. [Architecture report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf)
@@ -43,4 +41,4 @@ In the controlled C26 run, the 16–20k five-checkpoint mean Y-PSNR was **33.55 
 
 ## Research workflow
 
-My workflow is heavily AI-assisted. I direct the research, set constraints and experimental designs, conduct training, evaluate results and make the technical decisions; AI agents contribute substantially to architecture exploration, implementation, benchmarking and review.
+My workflow is a heavily AI-assisted scientific and engineering workflow to turn constrained compute into stronger research outcomes—from model experiments to practical deployment. I direct the research, set constraints and experimental designs, conduct training, evaluate results and make the technical decisions; AI agents contribute substantially to architecture exploration, implementation, benchmarking and review.
