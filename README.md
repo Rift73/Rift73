@@ -26,7 +26,7 @@ I study image and video restoration, neural architectures and the systems needed
 
 [RDUAL](https://github.com/Rift73/RDUAL) extends the DUAL Light foundation to recurrent video restoration, with aligned state fusion, bidirectional sweeps and chunked look-ahead. Its motion estimator is the bundled, frozen third-party NeuFlow v2.
 
-[WSR](https://github.com/Rift73/WSR) combines a full-resolution wide residual trunk with a lower-resolution context stream, gated interaction and overlapping donor-support retrieval. [DRFT](https://github.com/Rift73/DRFT) is an earlier transformer retained for historical reference and integrations; it is superseded by DUAL.
+[WSR](https://github.com/Rift73/WSR) combines a full-resolution wide residual trunk with a lower-resolution context stream and gated interaction. Its Default and Compact variants add overlapping donor-support retrieval. [DRFT](https://github.com/Rift73/DRFT) is an earlier transformer retained for historical reference and integrations; it is superseded by DUAL.
 
 ## Research infrastructure
 
