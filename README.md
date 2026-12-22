@@ -18,7 +18,7 @@ I study image and video restoration, neural architectures and the systems needed
 
 **Quality.** In the controlled C26 run, the report's 16–20k five-checkpoint mean Y-PSNR is **33.55 dB on Urban100 / 39.47 dB on Manga109** (2× bicubic, four-pixel border crop). [Controlled scoreboard](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
 
-**Method.** Controlled 2× runs train from scratch on DFLIP bicubic crops with AdamW, Charbonnier loss and BF16; validation uses Y-channel PSNR/SSIM on Urban100 and Manga109 with a four-pixel border crop, plus an Urban97 cross-check. The headline composite averages five consecutive checkpoints. Latency is measured separately under a specified TensorRT and CUDA Graph protocol. These are project results, not claims of peer-reviewed publication. [Protocol and results](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
+**Method.** Controlled 2× runs train from scratch on DFLIP bicubic crops with AdamW, Charbonnier loss, BF16 and one seed (1024). Validation uses Y-channel PSNR/SSIM on Urban100 and Manga109 with a four-pixel border crop, plus an Urban97 cross-check; the headline composite averages five consecutive checkpoints. Zero-shot knockouts probe IET/ATD interaction, and paired image-level intervals found no significant gain for a 50-block variant at greater latency. Latency is measured separately under a specified TensorRT and CUDA Graph protocol. These are project results, not claims of peer-reviewed publication. [Protocol and results](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
 
 ## Architecture studies
 
