@@ -14,6 +14,10 @@ I study image and video restoration, neural architectures and the systems needed
 
 **Inference.** The repository reports **12.58 ms median** for fixed 576×576 to 1152×1152 inference on an RTX 5090, Windows, TensorRT 10.15, FP32 I/O and CUDA Graph replay, with all 48 blocks fused. The reported 79.76 dB is parity against PyTorch FP32, not reconstruction PSNR. [Deployment details](https://github.com/Rift73/FlashRelay#tensorrt-deployment)
 
+**GPU kernels.** The TensorRT engine embeds a five-SM plugin library; the repository reports 915 audited entries with zero spills.
+
+**Quality.** In the controlled C26 run, the report's 16–20k five-checkpoint mean Y-PSNR is **33.55 dB on Urban100 / 39.47 dB on Manga109** (2× bicubic, four-pixel border crop). [Controlled scoreboard](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
+
 **Method.** Controlled 2× runs train from scratch on DFLIP bicubic crops with AdamW, Charbonnier loss and BF16; validation uses Y-channel PSNR/SSIM on Urban100 and Manga109 with a four-pixel border crop, plus an Urban97 cross-check. The headline composite averages five consecutive checkpoints. Latency is measured separately under a specified TensorRT and CUDA Graph protocol. These are project results, not claims of peer-reviewed publication. [Protocol and results](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
 
 ## Architecture studies
