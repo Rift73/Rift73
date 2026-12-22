@@ -1,39 +1,46 @@
-![Abstract study of image structure and computation](assets/research.svg)
+![Rift73: structure to inference](assets/research.svg)
 
 # Rift73
 
-**Independent machine learning research · Malaysia**
+Independent ML researcher · Malaysia. I study image and video restoration, from representation and model design to practical GPU inference.
 
-I study image and video restoration, neural architectures and the systems needed to run them. The questions range from preserving manga screentones to making high-resolution inference practical on a GPU. My experiments are designed around a single consumer GPU.
+## FlashRelay · 2× image super-resolution
 
-## FlashRelay
+[FlashRelay](https://github.com/Rift73/FlashRelay) connects dual-origin tokens and bifocal attention with tile-routed context, a regional dictionary and a deployment-aware GPU path.
 
-[FlashRelay](https://github.com/Rift73/FlashRelay) is an experimental 2× image super-resolution architecture connecting representation design to deployment. Dual-origin half-resolution grids feed bifocal 8×8 and 32×32 attention; deeper blocks use IET-inspired tile-coarsened sparse routing. An ATD-inspired regional dictionary, multi-tap synthesis and a Haar exit complete the model. The [technical report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf) describes the architecture; the [research report](https://github.com/Rift73/FlashRelay/blob/main/research.pdf) documents controlled experiments and latency-aware model selection.
+| Result | Measurement |
+|:--|:--|
+| **8.76M** | Parameters |
+| **12.58 ms** | Median TensorRT inference¹ |
+| **~77.8% less** | Activation memory with selective checkpointing² |
+| **915 / 0** | Audited CUDA kernel entries / register spills¹ |
 
-**Memory.** Selective checkpointing reduced reported activation memory from **13.89 to 3.09 GiB**, with roughly 13–15% compute overhead, for batch 16, 128×128 LR to 256×256 output, BF16 on an RTX 5090. This is activation memory, not total device memory. [Training kernels and checkpointing](https://github.com/Rift73/FlashRelay#cuda-training-kernels--selective-checkpointing)
+¹ Fixed 576² → 1152², RTX 5090, Windows, TensorRT 10.15, FP32 I/O and CUDA Graph replay; 48 fused blocks. The spill audit covers the five-SM plugin library. [Deployment details](https://github.com/Rift73/FlashRelay#tensorrt-deployment). ² 13.89 → 3.09 GiB, B=16, 128² → 256², BF16 on RTX 5090; checkpointing adds approximately 13–15% compute overhead. [Training details](https://github.com/Rift73/FlashRelay#cuda-training-kernels--selective-checkpointing).
 
-**Inference.** The repository reports **12.58 ms median** for fixed 576×576 to 1152×1152 inference on an RTX 5090, Windows, TensorRT 10.15, FP32 I/O and CUDA Graph replay, with all 48 blocks fused. The reported 79.76 dB is parity against PyTorch FP32, not reconstruction PSNR. [Deployment details](https://github.com/Rift73/FlashRelay#tensorrt-deployment)
+### How it works
 
-**GPU kernels.** The TensorRT engine embeds a five-SM plugin library; the repository reports 915 audited entries with zero spills.
+![Dual-origin packing: two half-resolution token grids offset by one input pixel, with primary and auxiliary paths](assets/packing.svg)
 
-**Quality.** In the controlled C26 run, the report's 16–20k five-checkpoint mean Y-PSNR is **33.55 dB on Urban100 / 39.47 dB on Manga109** (2× bicubic, four-pixel border crop). [Controlled scoreboard](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
+<img src="assets/bifocal.svg" width="980" alt="Bifocal attention: local 8×8 and context 32×32 windows over packed tokens, with Fourier position bias">
 
-**Method.** Controlled 2× runs train from scratch on DFLIP bicubic crops with AdamW, Charbonnier loss, BF16 and one seed (1024). Validation uses Y-channel PSNR/SSIM on Urban100 and Manga109 with a four-pixel border crop, plus an Urban97 cross-check; the headline composite averages five consecutive checkpoints. Zero-shot knockouts probe IET/ATD interaction, and paired image-level intervals found no significant gain for a 50-block variant at greater latency. Latency is measured separately under a specified TensorRT and CUDA Graph protocol. These are project results, not claims of peer-reviewed publication. [Protocol and results](https://github.com/Rift73/FlashRelay/blob/main/research.pdf)
+Beyond these two mechanisms, nine deeper Flash-IET blocks route spatial context between tiles, and a Flash-ATD block uses a regional dictionary. The design builds on IET and ATD ideas; see the [architecture report](https://github.com/Rift73/FlashRelay/blob/main/FlashRelay.pdf) for the full graph and qualifications.
 
-## Architecture studies
+### Controlled evidence
 
-[DUAL](https://github.com/Rift73/DUAL) explores neighbourhood attention across local and context windows, cross-scale self-exemplar retrieval, regional channel interaction and dynamic kernel routing for image restoration.
+In the controlled C26 run, the 16–20K five-checkpoint mean Y-PSNR was **33.55 dB on Urban100** and **39.47 dB on Manga109** (bicubic 2×). These values belong to the protocol below, not the separate deployment timing.
 
-[RDUAL](https://github.com/Rift73/RDUAL) extends the DUAL Light foundation to recurrent video restoration, with aligned state fusion, bidirectional sweeps and chunked look-ahead. Its motion estimator is the bundled, frozen third-party NeuFlow v2.
+The [research report](https://github.com/Rift73/FlashRelay/blob/main/research.pdf) compares models trained from scratch under a fixed 20K-iteration protocol on DFLIP bicubic 2×. Validation uses full Urban100 and Manga109, Y-channel PSNR/SSIM with a four-pixel border crop. The headline composite averages five consecutive checkpoints; it is not a standard single-checkpoint benchmark. One deterministic seed (1024), one corpus and one degradation limit generalisation.
 
-[WSR](https://github.com/Rift73/WSR) combines a full-resolution wide residual trunk with a lower-resolution context stream and gated interaction. Its Default and Compact variants add overlapping donor-support retrieval. [DRFT](https://github.com/Rift73/DRFT) is an earlier transformer retained for historical reference and integrations; it is superseded by DUAL.
+The study includes zero-shot IET/ATD knockouts and a paired comparison: a 50-block variant had no statistically significant quality gain at higher latency. Timing in that study uses a separate TensorRT 11.4 protocol; it should not be mixed with the deployment figure above.
 
-## Research infrastructure
+## Research & tools
 
-[chaiNNer-C](https://github.com/Rift73/chaiNNer-C) is an independent fork of chaiNNer, not an affiliated project. It rewrites CPU image nodes in C/C++ and adds TensorRT engine nodes with tiling and FlashRelay integration; the upstream application and node-graph interface are chaiNNer's work.
+- [DUAL](https://github.com/Rift73/DUAL) — single-image restoration with local and context attention, cross-scale retrieval and regional interaction.
+- [RDUAL](https://github.com/Rift73/RDUAL) — recurrent video restoration built on DUAL Light, with bidirectional state propagation and a bundled, separately credited frozen NeuFlow v2 estimator.
+- [WSR](https://github.com/Rift73/WSR) — a wide residual trunk and quarter-resolution context stream; Default and Compact variants include Halo retrieval.
+- [DRFT](https://github.com/Rift73/DRFT) — an earlier restoration transformer, superseded by DUAL.
+- [chaiNNer-C](https://github.com/Rift73/chaiNNer-C) — an independent chaiNNer fork with C/C++ CPU nodes and TensorRT integration; the upstream application and interface are chaiNNer's work.
+- [traiNNer-GUI](https://github.com/Rift73/traiNNer-GUI) — a local workbench for recipes, datasets and training monitoring, with Windows and WSL2 paths.
+## Research practice
 
-[traiNNer-GUI](https://github.com/Rift73/traiNNer-GUI) provides a local browser workbench for recipes, datasets and training monitoring, alongside Windows/WSL2 launch and data-loading work. Its repository documents the configurations behind its throughput measurements.
-
-## How I work
-
-This is a heavily AI-assisted workflow. I  direct research, establish constraints, conduct training, evaluate results and make decisions. AI agents contribute substantially to architecture exploration, implementation, benchmarking and review. Reports and repositories are the primary evidence; results are conditioned on the stated hardware and protocols.
+I direct the research, establish constraints, conduct training, evaluate results and make decisions. AI agents contribute substantially to architecture exploration, implementation, benchmarking and review. This is a heavily AI-assisted workflow; the reports and code provide the evidence behind its outcomes.
